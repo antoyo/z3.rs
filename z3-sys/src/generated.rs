@@ -1,29 +1,25 @@
-macro_rules! declare_generated_mods {
-    ($($mod_name: ident),*) => {
-        $(
-            // Allow dead code in the generated module as varying versions
-            // of Z3 in use might mean that we don't have the exact same
-            // symbols available, so not all will be used by our mapping
-            // code.
-            #[allow(dead_code)]
-            mod $mod_name {
-                include!(concat!(env!("OUT_DIR"), "/", stringify!($mod_name), ".rs"));
-            }
-        )*
-    };
-}
-
-declare_generated_mods! {
-    ast_kind,
-    ast_print_mode,
-    decl_kind,
-    error_code,
-    goal_prec,
-    param_kind,
-    parameter_kind,
-    sort_kind,
-    symbol_kind
-}
+// Allow dead code in the generated module as varying versions
+// of Z3 in use might mean that we don't have the exact same
+// symbols available, so not all will be used by our mapping
+// code.
+#[allow(dead_code)]
+mod ast_kind;
+#[allow(dead_code)]
+mod ast_print_mode;
+#[allow(dead_code)]
+mod decl_kind;
+#[allow(dead_code)]
+mod error_code;
+#[allow(dead_code)]
+mod goal_prec;
+#[allow(dead_code)]
+mod param_kind;
+#[allow(dead_code)]
+mod parameter_kind;
+#[allow(dead_code)]
+mod sort_kind;
+#[allow(dead_code)]
+mod symbol_kind;
 
 pub use self::ast_kind::Z3_ast_kind;
 pub use self::ast_print_mode::Z3_ast_print_mode;
