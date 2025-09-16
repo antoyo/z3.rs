@@ -1,3 +1,4 @@
+#[cfg(feature="num")]
 use num::abs;
 use z3::{
     DeclKind, FuncDecl, SatResult, Solver, Sort, ast,
@@ -419,6 +420,7 @@ fn test_eq() {
     assert_eq!((t | t2).simplify(), Bool::from_bool(true));
 }
 
+#[cfg(feature="num")]
 #[test]
 fn test_float_ops() {
     let t = Float::from_f64(10.0);
