@@ -30,7 +30,7 @@ z3_4_8_13 = []
 log = "0.4"
 
 # optional dependencies
-num = "0.4"
+num = { version = "0.4", optional = true }
 
 [dev-dependencies]
 env_logger = "0.11"
